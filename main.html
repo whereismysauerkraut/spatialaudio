@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spatial Audio Market Research Study</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@400,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem;
+      --color-bg: #f7f6f2; --color-surface: #fbfbf9; --color-surface-2: #f3f0ec; --color-border: #d4d1ca; --color-text: #28251d; --color-text-muted: #7a7974; --color-primary: #01696f; --color-primary-hover: #0c4e54;
+      --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.06); --shadow-md: 0 12px 32px rgba(0,0,0,.08);
+      --font-display: 'Boska', Georgia, serif; --font-body: 'Satoshi', Arial, sans-serif;
+      --content-wide: 1200px;
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #22211f; --color-border: #393836; --color-text: #cdccca; --color-text-muted: #797876; --color-primary: #4f98a3; --color-primary-hover: #227f8b; --shadow-sm: 0 1px 2px rgba(0,0,0,.2); --shadow-md: 0 12px 32px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-base); line-height: 1.65; }
+    .shell { max-width: var(--content-wide); margin: 0 auto; padding: var(--space-6); }
+    .topbar { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: color-mix(in srgb, var(--color-bg) 82%, transparent); border-bottom: 1px solid var(--color-border); }
+    .topbar-inner { max-width: var(--content-wide); margin: 0 auto; padding: var(--space-4) var(--space-6); display: flex; gap: var(--space-4); align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: var(--space-3); font-weight: 700; }
+    .logo { width: 36px; height: 36px; border-radius: 999px; background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 35%, white)); display: grid; place-items: center; color: white; box-shadow: var(--shadow-sm); }
+    .toggle { border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 999px; padding: 0.6rem 0.9rem; color: var(--color-text); cursor: pointer; }
+    .hero { padding: var(--space-12) 0 var(--space-8); display: grid; gap: var(--space-8); }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: var(--space-8); }
+    .eyebrow { color: var(--color-primary); text-transform: uppercase; letter-spacing: .12em; font-size: var(--text-xs); font-weight: 700; }
+    h1 { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.02; margin: 0.2em 0; }
+    h2 { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.08; margin: 0 0 var(--space-4); }
+    p { margin: 0 0 var(--space-4); max-width: 72ch; }
+    .lede { font-size: var(--text-lg); color: var(--color-text-muted); }
+    .panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-6); box-shadow: var(--shadow-sm); }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+    .stat { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-4); }
+    .stat .k { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--color-text-muted); }
+    .stat .v { font-size: var(--text-lg); font-weight: 700; margin-top: .25rem; }
+    .section { padding: var(--space-8) 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-6); }
+    .list { margin: 0; padding-left: 1.1rem; }
+    .list li { margin-bottom: 0.6rem; }
+    .matrix { overflow-x: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); }
+    table { width: 100%; border-collapse: collapse; min-width: 960px; }
+    th, td { text-align: left; vertical-align: top; padding: 0.9rem 1rem; border-bottom: 1px solid var(--color-border); }
+    th { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-muted); background: color-mix(in srgb, var(--color-surface-2) 80%, transparent); }
+    tr:hover td { background: color-mix(in srgb, var(--color-surface-2) 70%, transparent); }
+    .footer { padding: var(--space-12) 0; color: var(--color-text-muted); }
+    .nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav a { color: var(--color-text-muted); text-decoration: none; font-size: var(--text-sm); }
+    .nav a:hover { color: var(--color-primary); }
+    @media (max-width: 920px) {
+      .hero-grid, .grid-2, .stats { grid-template-columns: 1fr; }
+      .shell, .topbar-inner { padding-left: var(--space-4); padding-right: var(--space-4); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">S</div>
+        <div>Spatial Audio Research</div>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#structure">Structure</a>
+        <a href="#economics">Economics</a>
+        <a href="#geography">Geography</a>
+        <a href="#players">Players</a>
+      </nav>
+      <button class="toggle" data-theme-toggle aria-label="Switch theme">Theme</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="overview">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Investor-grade market study</div>
+          <h1>Spatial audio and immersive sound, mapped around 4DSOUND</h1>
+          <p class="lede">This study applies the prior research and internal segmentation work to define the market structure, revenue logic, geography, node strategy, and competitive universe surrounding 4DSOUND.</p>
+        </div>
+        <aside class="panel">
+          <div class="stats">
+            <div class="stat"><div class="k">Segments</div><div class="v">8 internal segments</div></div>
+            <div class="stat"><div class="k">Deal range</div><div class="v">€400 to €400k+</div></div>
+            <div class="stat"><div class="k">Universe</div><div class="v">24 key players</div></div>
+            <div class="stat"><div class="k">Model focus</div><div class="v">B2B premium ecosystem</div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="structure">
+      <div class="grid-2">
+        <article class="card">
+          <h2>Market structure</h2>
+          <ul class="list">
+            <li>Venue and installation systems.</li>
+            <li>Immersive audio authoring software.</li>
+            <li>SDK, codec, and infrastructure layer.</li>
+            <li>Experiential and spatial art platforms.</li>
+            <li>Consumer playback ecosystems.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Core operating clusters</h2>
+          <ul class="list">
+            <li>Cultural Public Institutions.</li>
+            <li>Immersive Experience Venues.</li>
+            <li>Creative Studios / Production.</li>
+            <li>Education &amp; Research.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="economics">
+      <div class="grid-2">
+        <article class="card">
+          <h2>Revenue architecture</h2>
+          <p>Installed systems, touring formats, content commissions, software licensing, education, and consulting work together as a layered model. Systems create credibility and lock-in, while software and education improve recurring revenue quality.</p>
+        </article>
+        <article class="card">
+          <h2>Commercial logic</h2>
+          <p>Flagship system deals sit at the high end of the range, while studio licenses, workshops, and consulting create shorter-cycle entry points. This structure supports both reference-account growth and broader ecosystem density.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="geography">
+      <div class="grid-2">
+        <article class="card">
+          <h2>Priority regions</h2>
+          <ul class="list">
+            <li>Western Europe: mature and defensible core market.</li>
+            <li>Middle East: high-growth, premium-budget expansion zone.</li>
+            <li>North America: system sales and venue-led growth.</li>
+            <li>Asia Pacific: strategic partnerships and studio network expansion.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Node strategy</h2>
+          <p>Berlin, Amsterdam, and Vancouver form the active base. Paris, London, and Mexico City extend the operating network, while institutional targets like Mercer Labs, Barbican, Pompidou, and ArtScience Museum strengthen reference value.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="players">
+      <h2>24-player competitive universe</h2>
+      <div class="matrix">
+        <table>
+          <thead>
+            <tr><th>Player</th><th>Archetype</th><th>Primary markets</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4DSOUND</td><td>Experiential spatial sound platform</td><td>High-end immersive art, cultural institutions, research labs, experiential venues</td></tr>
+            <tr><td>Spatial</td><td>Software platform for location-based audio</td><td>Brand experiences, retail and hospitality spaces, corporate environments, experiential venues</td></tr>
+            <tr><td>ISONO / IOSONO</td><td>Spatial audio rendering for venues</td><td>Fixed immersive installations, domes, themed attractions, cinemas and live event spaces</td></tr>
+            <tr><td>Nomono</td><td>Spatial audio capture &amp; cloud platform</td><td>Podcasting, immersive storytelling, journalism, small studio and creator segment</td></tr>
+            <tr><td>HEAR360</td><td>VR / 360 spatial audio tools</td><td>VR/AR content, 360 video production, immersive media agencies</td></tr>
+            <tr><td>L-Acoustics (L-ISA)</td><td>Pro-audio loudspeaker + immersive software system</td><td>Concert touring, festivals, theatres, houses of worship, premium live music venues</td></tr>
+            <tr><td>d&amp;b audiotechnik (Soundscape)</td><td>Pro-audio immersive sound system</td><td>Performing arts centers, theatres, live music venues, sound-reinforced cultural spaces</td></tr>
+            <tr><td>Meyer Sound</td><td>Pro-audio acoustic &amp; spatial systems</td><td>Concert halls, theatres, multi-purpose venues, corporate and education auditoria</td></tr>
+            <tr><td>Q-SYS (QSC)</td><td>Networked AV &amp; control platform with spatial audio</td><td>Corporate AV, themed entertainment, hospitality, large-scale installed AV systems</td></tr>
+            <tr><td>Yamaha</td><td>Broad pro-audio and music technology vendor</td><td>Live sound, installed sound, music production, education, broadcast</td></tr>
+            <tr><td>Sonos</td><td>Consumer multi-room &amp; home theatre audio</td><td>Residential listening, soundbars and TV audio, mainstream consumers adopting spatial playback</td></tr>
+            <tr><td>Dolby (Dolby Atmos)</td><td>Immersive audio format &amp; toolchain provider</td><td>Music and film post-production, streaming platforms, cinemas, gaming and broadcast</td></tr>
+            <tr><td>DTS / Xperi (DTS:X)</td><td>Immersive codec &amp; audio technology provider</td><td>Home theatre, automotive audio, consumer electronics, cinema and streaming partners</td></tr>
+            <tr><td>Sony (360 Reality Audio)</td><td>Immersive music format &amp; devices ecosystem</td><td>Music streaming services, headphones and consumer audio devices, label and DSP partnerships</td></tr>
+            <tr><td>Sennheiser / Dear Reality</td><td>Spatial audio plug-ins and hardware ecosystem</td><td>Music and post-production studios, VR/AR creators, professional and prosumer audio users</td></tr>
+            <tr><td>Fraunhofer IIS</td><td>Standards and IP provider for spatial audio</td><td>Broadcast chains, streaming platforms, consumer electronics OEMs, automotive audio systems</td></tr>
+            <tr><td>Auro Technologies</td><td>Immersive format &amp; tools for cinema/music</td><td>Cinemas, high-end music production, boutique home theatre installations</td></tr>
+            <tr><td>Blue Ripple Sound</td><td>Ambisonics and spatial audio plug-ins</td><td>Experimental music, VR/AR audio, research labs, specialized post-production studios</td></tr>
+            <tr><td>Gaudio Lab</td><td>B2B spatial audio SDK provider</td><td>Streaming services, mobile apps, device OEMs, XR and media platforms</td></tr>
+            <tr><td>Qualcomm</td><td>Audio DSP and spatial IP in chipsets</td><td>Smartphone OEMs, XR/VR devices, automotive systems, wireless headphones and earbuds</td></tr>
+            <tr><td>Meta</td><td>Platform-level spatial audio for XR</td><td>VR/AR headsets, social VR experiences, gaming and metaverse applications</td></tr>
+            <tr><td>Apple</td><td>Integrated device + service spatial audio ecosystem</td><td>iOS/macOS devices, Apple Music, AirPods and Beats, consumer entertainment</td></tr>
+            <tr><td>Valve</td><td>Real-time spatial audio SDK for games</td><td>PC and console games, VR experiences, indie to AA/AAA game studios</td></tr>
+            <tr><td>Dirac</td><td>Audio optimization and spatial rendering IP</td><td>Automotive audio, home theatre and soundbars, premium headphones, consumer electronics OEMs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="footer">
+      <p>Prepared as a strategic market memo from the prior research set and internal segmentation framework. Figures are directional and intended for strategy, positioning, and investor preparation rather than audit use.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const button = document.querySelector('[data-theme-toggle]');
+      const root = document.documentElement;
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      button.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+      });
+    })();
+  </script>
+</body>
+</html>
